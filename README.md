@@ -1,184 +1,118 @@
-# frosteato.com
+<div align="center">
 
-My personal site and portfolio: Home, Software Development, Khione, Photography, Music, Recipes and Blog.
+<!-- ===== HERO ===== -->
+<a href="https://frosteato.com">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=50&pause=1200&color=CBA6F7&center=true&vCenter=true&width=840&height=75&lines=FrosteAto;Software+Engineer;Fintech+for+UK+Credit+Unions" alt="FrosteAto — Software Engineer" />
+</a>
 
-**Live at [frosteato.com](https://frosteato.com).**
+<!-- ===== SOCIAL ===== -->
+<p>
+  <a href="https://frosteato.com"><img src="https://img.shields.io/badge/Website-frosteato.com-CBA6F7?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Website" /></a>
+  <a href="https://www.linkedin.com/in/djob/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://github.com/FrosteAto/Khione"><img src="https://img.shields.io/badge/Khione-Arch_Based_Distro-1793D1?style=for-the-badge&logo=archlinux&logoColor=white" alt="Khione" /></a>
+</p>
 
-| Folder | What it is |
-|---|---|
-| `frontend/` | Next.js: the whole public site |
-| `backend/` | Symfony + API Platform: the admin panel and content API for Photography, Blog, Music and Recipes |
-| `infra/` | The production setup: Docker Compose, Caddy, and the deploy, backup and CrowdSec scripts |
-| `.github/workflows/` | CI/CD: checks every pull request, and deploys every push to `main` |
+</div>
 
-## How it fits together
+---
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {
-  "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
-  "primaryColor": "#f5eed8",
-  "primaryTextColor": "#283618",
-  "primaryBorderColor": "#8bb862",
-  "lineColor": "#606c38",
-  "secondaryColor": "#f5eed8",
-  "tertiaryColor": "#fefae0",
-  "clusterBkg": "transparent",
-  "clusterBorder": "#d4a373"
-}}}%%
-flowchart TD
-    VISITOR(("Visitors"))
-    ME(("Me"))
+## About Me
 
-    subgraph GH["GitHub"]
-        ACTIONS["Actions<br/>checks, then builds images tagged by commit"]
-        GHCR["Container registry"]
-    end
+UK-based software engineer building fintech platforms for UK credit unions — regulatory data, identity verification and automation. Outside work I build **Khione**, an Arch-based Linux distro, and my personal website.
 
-    subgraph SERVER["DigitalOcean droplet"]
-        CROWDSEC["CrowdSec<br/>bans IPs that attack SSH or the site"]
-        CADDY["Caddy<br/>TLS 1.3 only, post-quantum key exchange,<br/>strict security headers"]
-        DEPLOY["deploy.sh<br/>commits on main only, rolls back on failure"]
-        FE["Next.js frontend<br/>public pages"]
-        BE["Symfony backend<br/>read-only API + admin panel"]
-        DB[("PostgreSQL")]
-        MEDIA[("Uploaded images<br/>private metadata stripped")]
-    end
+---
 
-    BACKUP[("Hetzner Storage Box<br/>nightly encrypted backups")]
-    BLOCKLIST["CrowdSec community blocklist"]
+## Projects
 
-    VISITOR -->|"frosteato.com"| CROWDSEC
-    ME -->|"admin.frosteato.com<br/>password + 2FA"| CROWDSEC
-    CROWDSEC --> CADDY
-    CADDY -->|"pages"| FE
-    CADDY -->|"/media and the admin panel"| BE
-    FE -->|"API, internal network only"| BE
-    BE --> DB
-    BE --> MEDIA
+<table>
+  <tr>
+    <td><b><a href="https://github.com/FrosteAto/Khione">Khione</a></b></td>
+    <td>Arch-based Linux distro that sets up a fully configured machine with almost zero effort. Four editions: Desktop, Server, Node and Ultra-Lightweight.</td>
+  </tr>
+  <tr>
+    <td><b><a href="https://github.com/FrosteAto/FrosteAto-Homepage">frosteato.com</a></b></td>
+    <td>My personal site. Symfony + API Platform back-end, Next.js front-end, self-hosted with Docker and Caddy.</td>
+  </tr>
+</table>
 
-    ME -->|"git push"| ACTIONS
-    ACTIONS --> GHCR
-    ACTIONS -->|"SSH key that can only<br/>send a commit ID"| DEPLOY
-    GHCR -->|"images"| DEPLOY
-    DEPLOY --> FE
-    DEPLOY --> BE
+---
 
-    DB -. "restic, nightly" .-> BACKUP
-    MEDIA -. "restic, nightly" .-> BACKUP
-    CROWDSEC -. "pulls" .-> BLOCKLIST
-```
+## Tech Stack
 
-## Run it locally
+<table>
+  <tr>
+    <td><b>Languages</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+      <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
+      <img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" />
+      <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+      <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Back-End & Data</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Symfony-000000?style=for-the-badge&logo=symfony&logoColor=white" />
+      <img src="https://img.shields.io/badge/Twig-BACF29?style=for-the-badge&logoColor=black" />
+      <img src="https://img.shields.io/badge/Doctrine-FC6A31?style=for-the-badge&logo=doctrine&logoColor=white" />
+      <img src="https://img.shields.io/badge/API_Platform-38A9B4?style=for-the-badge&logoColor=white" />
+      <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Front-End</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+      <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
+      <img src="https://img.shields.io/badge/Tailwind-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+      <img src="https://img.shields.io/badge/SASS-CC6699?style=for-the-badge&logo=sass&logoColor=white" />
+      <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Testing</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/PHPUnit-3C9CD7?style=for-the-badge&logo=php&logoColor=white" />
+      <img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Infra & Linux</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+      <img src="https://img.shields.io/badge/Caddy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" />
+      <img src="https://img.shields.io/badge/DigitalOcean-0167FF?style=for-the-badge&logo=digitalocean&logoColor=white" />
+      <img src="https://img.shields.io/badge/Hetzner-D50C2D?style=for-the-badge&logo=hetzner&logoColor=white" />
+      <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
+      <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Tooling & VCS</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white" />
+      <img src="https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Design & Game Dev</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white" />
+      <img src="https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white" />
+      <img src="https://img.shields.io/badge/Krita-203759?style=for-the-badge&logo=krita&logoColor=EEF37B" />
+      <img src="https://img.shields.io/badge/Photoshop-001E36?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzFBOEZGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNOS44NSA4LjQyYy0uMzctLjE1LS43Ny0uMjEtMS4xOC0uMi0uMjYgMC0uNDkgMC0uNjguMDEtLjItLjAxLS4zNCAwLS40MS4wMXYzLjM2Yy4xNC4wMS4yNy4wMi4zOS4wMmguNTNjLjM5IDAgLjc4LS4wNiAxLjE1LS4xOC4zMi0uMDkuNi0uMjguODItLjUzLjIxLS4yNS4zMS0uNTkuMzEtMS4wMy4wMS0uMzEtLjA3LS42Mi0uMjMtLjg5LS4xNy0uMjYtLjQxLS40Ni0uNy0uNTd6TTE5Ljc1LjNINC4yNUMxLjkuMyAwIDIuMiAwIDQuNTV2MTQuODk5YzAgMi4zNSAxLjkgNC4yNSA0LjI1IDQuMjVoMTUuNWMyLjM1IDAgNC4yNS0xLjkgNC4yNS00LjI1VjQuNTVDMjQgMi4yIDIyLjEuMyAxOS43NS4zem0tNy4zOTEgMTEuNjVjLS4zOTkuNTYtLjk1OS45OC0xLjYwOSAxLjIyLS42OC4yNS0xLjQzLjM0LTIuMjUuMzQtLjI0IDAtLjQgMC0uNS0uMDFzLS4yNC0uMDEtLjQzLS4wMXYzLjIwOWMuMDEuMDctLjA0LjEzMS0uMTEuMTQxSDUuNTJjLS4wOCAwLS4xMi0uMDQxLS4xMi0uMTMxVjYuNDJjMC0uMDcuMDMtLjExLjEtLjExLjE3IDAgLjMzIDAgLjU2LS4wMS4yNC0uMDEuNDktLjAxLjc2LS4wMnMuNTYtLjAxLjg3LS4wMmMuMzEtLjAxLjYxLS4wMS45MS0uMDEuODIgMCAxLjUuMSAyLjA2LjMxLjUuMTcuOTYuNDUgMS4zNC44Mi4zMi4zMi41Ny43MS43MyAxLjE0LjE0OS40Mi4yMjkuODUuMjI5IDEuMy4wMDEuODYtLjE5OSAxLjU3LS42IDIuMTN6bTcuMDkxIDMuODljLS4yOC40LS42NzEuNzA5LTEuMTIuODkxLS40OS4yMDktMS4wOS4zMTgtMS44MTEuMzE4LS40NTkgMC0uOTEtLjAzOS0xLjM1OS0uMTI5LS4zNS0uMDYxLS43LS4xNy0xLjAyLS4zMi0uMDctLjAzOS0uMTIxLS4xMDktLjExMS0uMTg5di0xLjc0YzAtLjAyOS4wMTEtLjA3LjA0MS0uMDkuMDI5LS4wMi4wNi0uMDEuMDkuMDEuMzkuMjMuOC4zOTEgMS4yNC40OS4zNzkuMS43NzkuMTUgMS4xOC4xNS4zOCAwIC42NS0uMDUxLjgzLS4xNDEuMTYtLjA3LjI3LS4yNC4yNy0uNDIgMC0uMTQxLS4wOC0uMjctLjI0LS40LS4xNi0uMTI5LS40ODktLjI3OS0uOTc5LS40NzEtLjUxLS4xOC0uOTc5LS40Mi0xLjQyLS43MTktLjMxLS4yMjEtLjU2OS0uNTEtLjc2MS0uODUtLjE1OS0uMzItLjIzOS0uNjctLjIyOS0xLjAyMSAwLS40My4xMi0uODQuMzQxLTEuMjEuMjUtLjQuNjE5LS43MiAxLjA0OS0uOTIuNDY5LS4yMzkgMS4wNTktLjM0OSAxLjc2OS0uMzQ5LjQxIDAgLjgzLjAzIDEuMjQuMDkuMy4wNC41OS4xMi44Ni4yMy4wMzkuMDEuMDguMDUuMS4wOS4wMS4wNC4wMi4wOC4wMi4xMnYxLjYzYzAgLjA0LS4wMi4wOC0uMDUuMS0uMDkuMDItLjE0LjAyLS4xOCAwLS4zLS4xNi0uNjItLjI3LS45Ni0uMzQtLjM3LS4wOC0uNzQtLjEzLTEuMTItLjEzLS4yLS4wMS0uNDEuMDItLjYwMS4wNy0uMTI5LjAzLS4yNC4xLS4zMS4yLS4wNS4wOC0uMDguMTgtLjA4LjI3cy4wNC4xOC4xMDEuMjZjLjA5LjExLjIwOS4yLjM0LjI3LjIyOS4xMi40Ny4yMy43MDkuMzMuNTQxLjE4IDEuMDYxLjQzIDEuNTQxLjczLjMzLjIwOS42LjQ5Ljc4OS44My4xNi4zMTguMjQuNjcuMjMgMS4wMjkuMDExLjQ3MS0uMTI5Ljk0LS4zODkgMS4zMzF6Ii8%2BPC9zdmc%2B" />
+      <img src="https://img.shields.io/badge/Clip_Studio_Paint-1E1E2E?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiIGQ9Im0yNi42NTIgNDIuNWwtNC42NzItNy4wMjNsMTMuMDQ0LTYuNjgyYzYuMzg4LTMuMjczIDguMzI0LTEwLjgwMyA0LjMyMi0xNi44MTlTMjYuOTIyIDMuNzM3IDIwLjUzMyA3LjAxbC0xMC42IDUuNDNjLTMuMzU0IDEuNzE4LTQuMzcgNS42NzEtMi4yNyA4LjgzYzIuMTAxIDMuMTU3IDYuNTIzIDQuMzI0IDkuODc3IDIuNjA2bDkuMzk1LTQuODEzIi8%2BPC9zdmc%2B" />
+    </td>
+  </tr>
+</table>
 
-1. **Install the prerequisites:**
-   - Node.js and npm
-   - PHP 8.4+ and Composer, with `pdo_pgsql`, `pgsql`, `intl`, `gd`, `ctype`, `iconv` and `zip`
-   - PostgreSQL
+---
 
-   On Arch, for example:
-   ```bash
-   sudo pacman -S postgresql php composer php-pgsql php-gd
-   sudo -iu postgres initdb --locale=C.UTF-8 -D /var/lib/postgres/data
-   sudo systemctl enable --now postgresql
-   ```
-2. **Run the setup script.** It's safe to re-run any time:
-   ```bash
-   ./setup.sh
-   ```
-   It:
-   - checks your PHP extensions, and prints the exact fix if one is off
-   - creates `backend/.env.local` and `frontend/.env.local`
-   - creates the local database
-   - installs the dependencies
-   - runs the migrations
-3. **Create an admin user.** Two-factor login is required, so do both:
-   ```bash
-   cd backend
-   php bin/console app:create-admin-user you@example.com   # asks for a password
-   php bin/console app:admin-totp you@example.com          # prints a key for your authenticator app
-   ```
-   Re-run `app:admin-totp` any time to reset 2FA, e.g. after losing your phone.
-4. **Start it**, either natively:
-   ```bash
-   cd backend && php -S localhost:8000 -t public   # terminal 1: API + admin
-   cd frontend && npm run dev                      # terminal 2: site
-   ```
-   or with `docker compose up --build`. That works on Linux only, reuses your local `vendor/`, `node_modules/` and Postgres, and is meant for development only. If its networking fails to start, run `sudo modprobe nf_tables`.
+<div align="center">
 
-| What | Where |
-|---|---|
-| Site | http://localhost:3000 |
-| Admin panel | http://localhost:8000/admin |
-| API | http://localhost:8000/api |
+<img src="https://streak-stats.demolab.com?user=FrosteAto&hide_border=true&background=1E1E2E&stroke=313244&ring=CBA6F7&fire=CBA6F7&currStreakNum=CDD6F4&sideNums=CDD6F4&currStreakLabel=CBA6F7&sideLabels=BAC2DE&dates=A6ADC8" alt="GitHub streak" />
 
-## Editing content
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E1E2E,100:CBA6F7&height=110&section=footer" alt="footer" />
 
-**Static pages** are React components that hot-reload when you save:
-
-| Page | File |
-|---|---|
-| Home | `frontend/src/app/page.tsx` |
-| Software Development | `frontend/src/app/software/page.tsx` |
-| Khione | `frontend/src/app/khione/page.tsx` |
-| Shared UI, styles, fonts | `frontend/src/components/`, `frontend/src/app/globals.css`, `frontend/src/fonts/` |
-
-**Blog, Photography, Music and Recipes** come from the admin panel. Changes appear on the site within a minute, with no rebuild.
-
-| In the admin | What it does |
-|---|---|
-| Photo upload | Reads camera, date and settings (aperture, shutter, ISO, focal length) from the JPEG, then strips GPS, serial numbers and other private metadata from the file |
-| Bulk Upload | Many photos at once, with one album and one set of tags (and optionally one camera). Titles come from the filenames |
-| Albums | Optional date (controls ordering) and lens (picked by hand). **Manage Photos** sets the cover photo and which photos are featured |
-| Featured photos | Shown as large tiles at the top of their album, as well as in the grid |
-| Backfill pages | **Generate Thumbnails**, **Backfill Camera Settings** and **Strip Private Metadata** catch up photos uploaded before each feature existed |
-| Music Albums | Title, cover and a Bandcamp link. A blank link shows "Coming soon" |
-| Blog posts and Recipes | Stay drafts until `Published at` is set |
-
-The admin colours live in `backend/public/admin/theme.css`.
-
-## Security
-
-| Area | What's in place |
-|---|---|
-| HTTPS | TLS 1.3 only, with post-quantum key exchange (X25519MLKEM768). HSTS, an enforced Content-Security-Policy, no third-party scripts, and no headers revealing the server software |
-| Admin panel | On its own subdomain. Password plus TOTP two-factor, with lockouts after 5 failed tries per IP and per account. Signed-out visitors reach only the sign-in pages, and can send those at most 1 MB |
-| API | Read-only, and reachable only from inside the server's Docker network |
-| Uploads | File types are checked from the file's contents. Private metadata is stripped from images |
-| Server | SSH is key-only and post-quantum-only. The deploy key can run nothing but `infra/deploy.sh`. Automatic security updates, and CrowdSec bans for attacking IPs |
-| Supply chain | Actions pinned to exact commits, read-only workflow tokens, and no npm install scripts. Dependabot waits 7 days after a release and auto-merges patch updates only |
-| Backups | Nightly, encrypted before they leave the server, kept in a login separate from everything else. Restores are tested |
-
-Found a vulnerability? Please report it privately through the repo's **Security** tab. Details are in [`security.txt`](frontend/public/.well-known/security.txt).
-
-## Deployment
-
-Every push to `main`:
-1. runs the checks (lint, types, build, container wiring)
-2. builds both images, tagged with the commit
-3. SSHes into the server with a key that can only send that commit ID
-4. `deploy.sh` checks the commit is on `main`, validates the new config, deploys, and rolls back if anything fails
-
-One-time server setup:
-
-| Script | Does |
-|---|---|
-| [`infra/droplet-setup.sh`](infra/droplet-setup.sh) | Deploy user, SSH hardening, automatic updates |
-| [`infra/backup/`](infra/backup/README.md) | Nightly backups, and how to restore them |
-| [`infra/crowdsec-setup.sh`](infra/crowdsec-setup.sh) | CrowdSec |
-
-In production, the admin panel is at `https://admin.<your domain>/admin`. It needs an `admin` DNS record pointing at the server.
-
-## Maintenance
-
-| When | What |
-|---|---|
-| Automatic | Security updates, nightly backups, HTTPS certificate renewal, Dependabot patch updates |
-| Monthly | Merge any Dependabot pull requests waiting for you. Then on the server: `0brien-restic snapshots` (is the newest backup recent?), `cscli decisions list` (who's banned) and `df -h /` (disk space). Reboot if `/var/run/reboot-required` exists |
-| Every 3 months | `0brien-restic check`, and test-restore one file using [the backup guide](infra/backup/README.md) |
-| Yearly | Renew the `Expires` date in `security.txt` |
-
-## Built with
-
-- **Frontend:** [Next.js](https://nextjs.org), [Tailwind CSS](https://tailwindcss.com), [Framer Motion](https://www.framer.com/motion/)
-- **Backend:** [Symfony](https://symfony.com), [API Platform](https://api-platform.com), [Doctrine](https://www.doctrine-project.org), [EasyAdmin](https://symfony.com/bundles/EasyAdminBundle), PostgreSQL
-- **Infrastructure:** Docker, [Caddy](https://caddyserver.com), GitHub Actions, [CrowdSec](https://www.crowdsec.net), [restic](https://restic.net)
+</div>
