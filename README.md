@@ -18,7 +18,7 @@
 
 ## About Me
 
-UK-based software engineer building fintech platforms for UK credit unions — regulatory data, identity verification and automation. Outside work I build **Khione**, an Arch-based Linux distro, and my personal website.
+UK-based software engineer building fintech platforms for UK credit unions - regulatory data, identity verification and automation. Outside work I build **Khione**, an Arch-based Linux distro, and my personal website.
 
 ---
 
